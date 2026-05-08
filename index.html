@@ -1,0 +1,89 @@
+export default function PayrollAttendanceApp() { const employees = [ { name: 'Nguyễn Văn A', days: 26, salary: 8500000, bonus: 500000 }, { name: 'Trần Minh B', days: 24, salary: 7800000, bonus: 300000 }, { name: 'Lê Hoàng C', days: 22, salary: 9200000, bonus: 700000 }, ];
+
+const totalSalary = (salary, bonus) => { return (salary + bonus).toLocaleString('vi-VN') + ' đ'; };
+
+return ( <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-6"> <div className="max-w-5xl mx-auto"> <div className="mb-8 text-center"> <h1 className="text-4xl font-bold mb-2">📋 Hệ Thống Chấm Công & Tính Lương</h1> <p className="text-slate-300">Quản lý nhân viên kiểu gọn lẹ như tia chớp ⚡</p> </div>
+
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-5 shadow-xl border border-white/10">
+        <p className="text-slate-300">Tổng nhân viên</p>
+        <h2 className="text-3xl font-bold mt-2">{employees.length}</h2>
+      </div>
+
+      <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-5 shadow-xl border border-white/10">
+        <p className="text-slate-300">Ngày công TB</p>
+        <h2 className="text-3xl font-bold mt-2">
+          {(employees.reduce((a, b) => a + b.days, 0) / employees.length).toFixed(1)}
+        </h2>
+      </div>
+
+      <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-5 shadow-xl border border-white/10">
+        <p className="text-slate-300">Tổng quỹ lương</p>
+        <h2 className="text-2xl font-bold mt-2">
+          {employees
+            .reduce((a, b) => a + b.salary + b.bonus, 0)
+            .toLocaleString('vi-VN') + ' đ'}
+        </h2>
+      </div>
+    </div>
+
+    <div className="bg-white/10 backdrop-blur-lg rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+      <table className="w-full">
+        <thead className="bg-white/10">
+          <tr>
+            <th className="p-4 text-left">Nhân viên</th>
+            <th className="p-4 text-center">Ngày công</th>
+            <th className="p-4 text-center">Lương cơ bản</th>
+            <th className="p-4 text-center">Thưởng</th>
+            <th className="p-4 text-center">Tổng lương</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {employees.map((emp, index) => (
+            <tr
+              key={index}
+              className="border-t border-white/10 hover:bg-white/5 transition"
+            >
+              <td className="p-4 font-medium">{emp.name}</td>
+              <td className="p-4 text-center">{emp.days}</td>
+              <td className="p-4 text-center">
+                {emp.salary.toLocaleString('vi-VN')} đ
+              </td>
+              <td className="p-4 text-center text-emerald-300">
+                {emp.bonus.toLocaleString('vi-VN')} đ
+              </td>
+              <td className="p-4 text-center font-bold text-yellow-300">
+                {totalSalary(emp.salary, emp.bonus)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="bg-white/10 rounded-3xl p-5 border border-white/10">
+        <h3 className="text-xl font-semibold mb-3">🧾 Chức năng có sẵn</h3>
+        <ul className="space-y-2 text-slate-300">
+          <li>• Theo dõi ngày công nhân viên</li>
+          <li>• Tính lương tự động</li>
+          <li>• Thêm thưởng phụ cấp</li>
+          <li>• Giao diện responsive điện thoại</li>
+        </ul>
+      </div>
+
+      <div className="bg-white/10 rounded-3xl p-5 border border-white/10">
+        <h3 className="text-xl font-semibold mb-3">🚀 Có thể nâng cấp thêm</h3>
+        <ul className="space-y-2 text-slate-300">
+          <li>• Đăng nhập admin</li>
+          <li>• Xuất file Excel/PDF</li>
+          <li>• Chấm công bằng QR</li>
+          <li>• Lưu dữ liệu Firebase/MySQL</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+); }
